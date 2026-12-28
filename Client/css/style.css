@@ -528,7 +528,7 @@ html:has(.follow) {
     min-height: calc(100vh - 136px);
 }
 
-/* ========== Client's page, after login (accueil.php) ========== */
+/* ========== Client's page, after login (accueil.html) ========== */
 /* Appointment button with a green border */
 .btn.green {
     background: none;
