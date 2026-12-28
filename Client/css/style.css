@@ -7,6 +7,7 @@
     --pale-blue: #e3f3f9;
     --yellow: #ffc53d;
     --green: #4ade80;
+    --dark-green: #15803d;
     --text: #14242f;
     --grey-text: #4b606d;
     --button: #0d6fa3;
@@ -390,7 +391,8 @@ html:has(.follow) {
     font-weight: 700;
 }
 
-.field input {
+.field input,
+.field select {
     width: 100%;
     min-height: 48px;
     padding: 0 12px;
@@ -537,6 +539,15 @@ html:has(.follow) {
 
 .btn.green:hover {
     background: #ffffff1f;
+}
+
+/* Green button of the appointment form (appointment.html) */
+.btn.reserve {
+    background: var(--dark-green);
+}
+
+.btn.reserve:hover {
+    background: #166534;
 }
 
 /* Profile button */
