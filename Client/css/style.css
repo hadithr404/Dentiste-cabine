@@ -583,7 +583,7 @@ html:has(.follow) {
 .profile-menu {
     position: absolute;
     top: 54px;
-    left: 0;
+    right: 0;
     z-index: 10;
     display: grid;
     width: 260px;
@@ -707,6 +707,31 @@ dl {
 
 /* Small tablets */
 @media (max-width: 640px) {
+    /* Client's page: site name above the two buttons */
+    .client-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* The menu lines up with the left side of the screen */
+    .client-bar .account {
+        position: relative;
+    }
+
+    .client-bar .profile {
+        position: static;
+    }
+
+    .client-bar .profile-menu {
+        right: auto;
+        left: 0;
+    }
+
+    /* The header is taller here, so we stop a little lower */
+    html:has(.client-bar) {
+        scroll-padding-top: 190px;
+    }
+
     .contact {
         grid-template-columns: 1fr;
     }
@@ -725,21 +750,6 @@ dl {
     .bar .btn {
         padding-inline: 12px;
         font-size: 15px;
-    }
-
-    /* Client's page: site name above the two buttons */
-    .client-bar {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-    }
-
-    /* The menu lines up with the left side of the screen */
-    .client-bar .account {
-        position: relative;
-    }
-
-    .client-bar .profile {
-        position: static;
     }
 
     .tabs a {
