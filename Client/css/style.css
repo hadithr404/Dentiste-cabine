@@ -683,12 +683,21 @@ tbody tr:hover {
     background: #f3fafd;
 }
 
-/* Search bar above the table, on the left */
+/* Line above the table: search on the left, title on the right */
+/* To swap the two sides, change row-reverse to row */
+.table-top {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+/* Search bar */
 .search {
     display: flex;
     align-items: flex-end;
     gap: 12px;
-    margin-top: 28px;
 }
 
 .search .btn {
@@ -823,6 +832,12 @@ dl {
 
 /* Tablets */
 @media (max-width: 860px) {
+    /* Title above the search */
+    .table-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .intro {
         grid-template-columns: 1fr;
     }
@@ -929,6 +944,7 @@ dl {
     .search {
         flex-direction: column;
         align-items: stretch;
+        width: 100%;
     }
 
     .pages {

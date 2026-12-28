@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transactions - Dentaire Algeriene</title>
-    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="css/style.css?v=10">
   </head>
 
   <body>
@@ -54,22 +54,25 @@
 
     <main class="tint">
       <div class="wrap block">
-        <h1>Transactions</h1>
+        <!-- Search on the left, title on the right -->
+        <div class="table-top">
+          <h1>Transactions</h1>
 
-        <!-- Search: sends date and name in the address (GET) -->
-        <form class="search" action="transaction.html" method="get">
-          <div class="field">
-            <label for="date">Date</label>
-            <input id="date" name="date" type="date">
-          </div>
+          <!-- Search: sends date and name in the address (GET) -->
+          <form class="search" action="transaction.html" method="get">
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date">
+            </div>
 
-          <div class="field">
-            <label for="name">Patient's name</label>
-            <input id="name" name="name" type="text">
-          </div>
+            <div class="field">
+              <label for="name">Patient's name</label>
+              <input id="name" name="name" type="text">
+            </div>
 
-          <button class="btn" type="submit">Search</button>
-        </form>
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
 
         <table>
           <thead>
