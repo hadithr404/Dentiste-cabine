@@ -6,6 +6,7 @@
     --light-blue: #1b8fc4;
     --pale-blue: #e3f3f9;
     --yellow: #ffc53d;
+    --green: #4ade80;
     --text: #14242f;
     --grey-text: #4b606d;
     --button: #0d6fa3;
@@ -527,6 +528,99 @@ html:has(.follow) {
     min-height: calc(100vh - 136px);
 }
 
+/* ========== Client's page, after login (accueil.php) ========== */
+/* Appointment button with a green border */
+.btn.green {
+    background: none;
+    border: 2px solid var(--green);
+}
+
+.btn.green:hover {
+    background: #ffffff1f;
+}
+
+/* Profile button */
+.profile {
+    position: relative;
+}
+
+.profile summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 16px 0 12px;
+    border: 1px solid #fff;
+    border-radius: 23px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.profile summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile summary:hover {
+    background: #ffffff1f;
+}
+
+.profile summary:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.profile svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Menu that opens under the profile button */
+.profile-menu {
+    position: absolute;
+    top: 54px;
+    left: 0;
+    z-index: 10;
+    display: grid;
+    width: 260px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 12px 28px #04203a66;
+}
+
+/* Small grey titles: Name, Last name, Email */
+.profile-menu span {
+    font-size: 14px;
+    color: var(--grey-text);
+}
+
+.profile-menu strong {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Log out button */
+.profile-menu a {
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fdeaea;
+    color: #a11212;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.profile-menu a:hover {
+    background: #f9d2d2;
+}
+
 /* ========== Contact section at the bottom ========== */
 footer {
     background: var(--dark-blue);
@@ -631,6 +725,21 @@ dl {
     .bar .btn {
         padding-inline: 12px;
         font-size: 15px;
+    }
+
+    /* Client's page: site name above the two buttons */
+    .client-bar {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    /* The menu lines up with the left side of the screen */
+    .client-bar .account {
+        position: relative;
+    }
+
+    .client-bar .profile {
+        position: static;
     }
 
     .tabs a {
