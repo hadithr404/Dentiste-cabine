@@ -683,11 +683,9 @@ tbody tr:hover {
     background: #f3fafd;
 }
 
-/* Line above the table: search on the left, title on the right */
-/* To swap the two sides, change row-reverse to row */
+/* Line above the table: title on the left, search on the right */
 .table-top {
     display: flex;
-    flex-direction: row-reverse;
     justify-content: space-between;
     align-items: flex-end;
     gap: 20px;
@@ -702,6 +700,7 @@ tbody tr:hover {
 
 .search .btn {
     min-height: 48px;
+    border-radius: 14px;
 }
 
 /* Page numbers under the table, with an arrow on each side */
