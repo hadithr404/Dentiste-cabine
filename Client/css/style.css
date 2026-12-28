@@ -594,20 +594,21 @@ html:has(.follow) {
     box-shadow: 0 12px 28px #04203a66;
 }
 
-/* Small grey titles: Name, Last name, Email */
-.profile-menu span {
-    font-size: 14px;
-    color: var(--grey-text);
+/* Name and last name */
+.profile-menu strong {
+    overflow-wrap: anywhere;
 }
 
-.profile-menu strong {
-    margin-bottom: 10px;
+/* Email, in grey */
+.profile-menu span {
+    font-size: 15px;
+    color: var(--grey-text);
     overflow-wrap: anywhere;
 }
 
 /* Log out button */
 .profile-menu a {
-    margin-top: 6px;
+    margin-top: 14px;
     padding: 10px;
     border-radius: 6px;
     background: #fdeaea;
