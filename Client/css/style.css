@@ -617,19 +617,29 @@ html:has(.follow) {
     overflow-wrap: anywhere;
 }
 
-/* Log out button */
+/* Buttons of the menu: Transactions and Log out */
 .profile-menu a {
-    margin-top: 14px;
+    margin-top: 10px;
     padding: 10px;
     border-radius: 6px;
-    background: #fdeaea;
-    color: #a11212;
+    background: var(--pale-blue);
+    color: var(--blue);
     font-weight: 700;
     text-align: center;
     text-decoration: none;
 }
 
 .profile-menu a:hover {
+    background: #cbe7f3;
+}
+
+/* Log out is red */
+.profile-menu .logout {
+    background: #fdeaea;
+    color: #a11212;
+}
+
+.profile-menu .logout:hover {
     background: #f9d2d2;
 }
 
