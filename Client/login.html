@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <body>
+    <!-- Text inside class="todo" is a placeholder: replace it with your real details. -->
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href="index.html">Dentaire Algeriene</a>
+
+        <!-- Point these at your own login and register pages -->
+        <div class="account">
+          <a class="btn line" href="login.html" aria-current="page">Login</a>
+          <a class="btn light" href="register.html">Register</a>
+        </div>
+      </div>
+
+      <nav class="wrap tabs" aria-label="Main">
+        <a href="index.html">Home</a>
+
+        <!-- services.html and aboutus.html are still to be built -->
+        <a href="services.html">Services</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="account-page">
+      <!-- PHP: this form posts to login.php. Field names: email, password -->
+      <form class="panel narrow" action="php/login.php" method="post">
+        <h1>Login to your account</h1>
+        <p>New here? <a href="register.html">Register</a></p>
+
+        <div class="field full">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <!-- js/password-eye.js makes the eye button work -->
+        <div class="field full">
+          <label for="password">Password</label>
+          <div class="secret">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              class="show"
+              type="button"
+              data-target="password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 9c2.5 3.7 6 5.5 10 5.5S19.5 12.7 22 9M12 14.5V18M6.3 13.2l-1.8 3M17.7 13.2l1.8 3"/>
+              </svg>
+
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12c2.5-4.3 6-6.5 10-6.5s7.5 2.2 10 6.5c-2.5 4.3-6 6.5-10 6.5S4.5 16.3 2 12z"/>
+                <circle cx="12" cy="12" r="3.2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn full" type="submit">Login</button>
+        <a class="full forgot" href="forgot-password.html">Forgot your password?</a>
+      </form>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap block contact">
+        <div class="wide">
+          <h2>Contact us</h2>
+          <p>Call or write to us to book, change or cancel an appointment.</p>
+
+          <ul class="people">
+            <li>
+              <h3 class="todo">Dr. First Last</h3>
+              <p>Dentist</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:doctor@example.com">doctor@example.com</a>
+            </li>
+
+            <li>
+              <h3 class="todo">First Last</h3>
+              <p>Reception</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:reception@example.com">reception@example.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Find us</h3>
+
+          <!-- Example location: a dentist in central Algiers. To change it, replace the numbers after q= with your own coordinates or address (use + for spaces). -->
+          <iframe
+            class="map"
+            title="Map showing a dentist in Algiers"
+            src="https://www.google.com/maps?q=36.768205,3.054018&amp;z=16&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div>
+          <h3>Opening hours</h3>
+
+          <dl>
+            <dt>Sunday-Wednesday</dt>
+            <dd>08:00 to 16:30</dd>
+
+            <dt>Thursday and Saturday</dt>
+            <dd>08:00 to 14:00</dd>
+
+            <dt>Friday</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+      </div>
+
+      <p class="wrap end">Dotted underlines mark details still to be filled in.</p>
+    </footer>
+
+    <script src="js/password-eye.js"></script>
+  </body>
+</html>
