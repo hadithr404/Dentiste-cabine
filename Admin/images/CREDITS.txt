@@ -1,0 +1,5 @@
+Stock photos from Pexels (license: https://www.pexels.com/license/)
+hero.jpg       https://www.pexels.com/photo/3845806/
+welcome.jpg    https://www.pexels.com/photo/3952125/
+room.jpg       https://www.pexels.com/photo/4269276/
+treatment.jpg  https://www.pexels.com/photo/3779703/
