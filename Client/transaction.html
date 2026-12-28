@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transactions - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css?v=8">
+  </head>
+
+  <body>
+    <!-- Text inside class="todo" is a placeholder: replace it with your real details. -->
+    <header class="top follow">
+      <div class="wrap bar client-bar">
+        <a class="logo" href="accueil.html">Dentaire Algeriene</a>
+
+        <div class="account">
+          <a class="btn green" href="appointment.html">Reserve an appointment</a>
+
+          <!-- Profile: click to open the menu -->
+          <details class="profile">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+              </svg>
+              Profile
+            </summary>
+
+            <div class="profile-menu">
+              <!-- Sample: name (nom) and last name (prenom) of the client -->
+              <strong>First Last</strong>
+
+              <!-- Sample: email of the client -->
+              <span>client@example.com</span>
+
+              <a href="transaction.html" aria-current="page">Transactions</a>
+
+              <!-- php/logout.php is still to be written -->
+              <a class="logout" href="php/logout.php">Log out</a>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <nav class="wrap tabs" aria-label="Main">
+        <a href="accueil.html">Home</a>
+
+        <!-- services.html and aboutus.html are still to be built -->
+        <a href="services.html">Services</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="tint">
+      <div class="wrap block">
+        <h1>Transactions</h1>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- PHP: start of the loop, one row for each transaction of the client -->
+            <tr>
+              <td data-label="ID">1</td>
+              <td data-label="Patient">Amine B.</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">27/12/2026</td>
+              <td data-label="Time">09:00</td>
+            </tr>
+            <!-- PHP: end of the loop -->
+
+            <!-- Sample rows: delete them when your loop works -->
+            <tr>
+              <td data-label="ID">2</td>
+              <td data-label="Patient">Sara B.</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">14/11/2026</td>
+              <td data-label="Time">10:30</td>
+            </tr>
+
+            <tr>
+              <td data-label="ID">3</td>
+              <td data-label="Patient">Amine B.</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">05/10/2026</td>
+              <td data-label="Time">11:00</td>
+            </tr>
+
+            <tr>
+              <td data-label="ID">4</td>
+              <td data-label="Patient">Amine B.</td>
+              <td data-label="Doctor">Dr. Third Last</td>
+              <td data-label="Date">21/09/2026</td>
+              <td data-label="Time">14:30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap block contact">
+        <div class="wide">
+          <h2>Contact us</h2>
+          <p>Call or write to us to book, change or cancel an appointment.</p>
+
+          <ul class="people">
+            <li>
+              <h3 class="todo">Dr. First Last</h3>
+              <p>Dentist</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:doctor@example.com">doctor@example.com</a>
+            </li>
+
+            <li>
+              <h3 class="todo">First Last</h3>
+              <p>Reception</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:reception@example.com">reception@example.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Find us</h3>
+
+          <!-- Example location: a dentist in central Algiers. To change it, replace the numbers after q= with your own coordinates or address (use + for spaces). -->
+          <iframe
+            class="map"
+            title="Map showing a dentist in Algiers"
+            src="https://www.google.com/maps?q=36.768205,3.054018&amp;z=16&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div>
+          <h3>Opening hours</h3>
+
+          <dl>
+            <dt>Sunday-Wednesday</dt>
+            <dd>08:00 to 16:30</dd>
+
+            <dt>Thursday and Saturday</dt>
+            <dd>08:00 to 14:00</dd>
+
+            <dt>Friday</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+      </div>
+
+      <p class="wrap end">Dotted underlines mark details still to be filled in.</p>
+    </footer>
+
+    <a class="to-top" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20V4M5 11l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
+</html>

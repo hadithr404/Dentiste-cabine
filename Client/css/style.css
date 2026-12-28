@@ -643,6 +643,46 @@ html:has(.follow) {
     background: #f9d2d2;
 }
 
+/* ========== Table of transactions (transaction.html) ========== */
+table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px #04203a26;
+}
+
+th,
+td {
+    padding: 16px 18px;
+    text-align: left;
+}
+
+/* Titles of the columns */
+th {
+    background: var(--blue);
+    color: #fff;
+}
+
+th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+/* Line between the rows */
+td {
+    border-top: 1px solid #cbdce4;
+}
+
+tbody tr:hover {
+    background: #f3fafd;
+}
+
 /* ========== Contact section at the bottom ========== */
 footer {
     background: var(--dark-blue);
@@ -729,6 +769,41 @@ dl {
 
 /* Small tablets */
 @media (max-width: 640px) {
+    /* Each row of the table becomes a card */
+    table {
+        background: none;
+        box-shadow: none;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        margin-bottom: 14px;
+        padding: 8px 16px;
+        border: 1px solid #cbdce4;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0;
+        border: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Title of the column, before each value */
+    td::before {
+        content: attr(data-label);
+        font-weight: 700;
+    }
+
     /* Client's page: site name above the two buttons */
     .client-bar {
         flex-direction: column;
