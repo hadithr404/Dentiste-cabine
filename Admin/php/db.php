@@ -31,9 +31,11 @@ try {
     $pdo->exec("USE `$dbname`");
 
     // 4. Créer la table Client
-    $sql = "CREATE TABLE IF NOT EXISTS Client (
+    $sql = "CREATE TABLE IF NOT EXISTS Admin (
 
-        id_client INT AUTO_INCREMENT PRIMARY KEY,
+        id_admin INT AUTO_INCREMENT PRIMARY KEY,
+
+        niv INT ,
 
         email VARCHAR(255) NOT NULL UNIQUE,
 
