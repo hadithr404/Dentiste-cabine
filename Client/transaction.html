@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transactions - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css?v=11">
+  </head>
+
+  <body>
+    <!-- Text inside class="todo" is a placeholder: replace it with your real details. -->
+    <header class="top follow">
+      <div class="wrap bar client-bar">
+        <a class="logo" href="accueil.html">Dentaire Algeriene</a>
+
+        <div class="account">
+          <a class="btn green" href="appointment.html">Reserve an appointment</a>
+
+          <!-- Profile: click to open the menu -->
+          <details class="profile">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+              </svg>
+              Profile
+            </summary>
+
+            <div class="profile-menu">
+              <!-- Sample: name (nom) and last name (prenom) of the client -->
+              <strong>First Last</strong>
+
+              <!-- Sample: email of the client -->
+              <span>client@example.com</span>
+
+              <a href="transaction.html" aria-current="page">Transactions</a>
+
+              <!-- php/logout.php is still to be written -->
+              <a class="logout" href="php/logout.php">Log out</a>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <nav class="wrap tabs" aria-label="Main">
+        <a href="accueil.html">Home</a>
+
+        <!-- services.html and aboutus.html are still to be built -->
+        <a href="services.html">Services</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="tint">
+      <div class="wrap block">
+        <!-- Title on the left, search on the right -->
+        <div class="table-top">
+          <h1>Transactions</h1>
+
+          <!-- Search: sends date and name in the address (GET) -->
+          <form class="search" action="transaction.html" method="get">
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date">
+            </div>
+
+            <div class="field">
+              <label for="name">Patient's name</label>
+              <input id="name" name="name" type="text">
+            </div>
+
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Hour</th>
+              <th>Type of service</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- PHP: start of the loop, one row for each transaction (10 rows on a page) -->
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">27/12/2026</td>
+              <td data-label="Hour">09:00</td>
+              <td data-label="Type of service">Check-up</td>
+            </tr>
+            <!-- PHP: end of the loop -->
+
+            <!-- Sample rows: delete them when your loop works -->
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">14/11/2026</td>
+              <td data-label="Hour">10:30</td>
+              <td data-label="Type of service">Braces</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">05/10/2026</td>
+              <td data-label="Hour">11:00</td>
+              <td data-label="Type of service">Cleaning</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. Third Last</td>
+              <td data-label="Date">21/09/2026</td>
+              <td data-label="Hour">14:30</td>
+              <td data-label="Type of service">Filling</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">07/09/2026</td>
+              <td data-label="Hour">09:30</td>
+              <td data-label="Type of service">Braces</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">15/06/2026</td>
+              <td data-label="Hour">10:00</td>
+              <td data-label="Type of service">Cleaning</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">11/05/2026</td>
+              <td data-label="Hour">13:00</td>
+              <td data-label="Type of service">Braces</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. Third Last</td>
+              <td data-label="Date">20/04/2026</td>
+              <td data-label="Hour">08:30</td>
+              <td data-label="Type of service">Implant</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">02/03/2026</td>
+              <td data-label="Hour">15:00</td>
+              <td data-label="Type of service">Check-up</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">09/02/2026</td>
+              <td data-label="Hour">11:30</td>
+              <td data-label="Type of service">Check-up</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Pages: the number is sent as page in the address -->
+        <!-- After a search, add date and name to these links too -->
+        <nav class="pages" aria-label="Pages">
+          <!-- Back: no link on the first page. On the others: <a href="transaction.html?page=..."> -->
+          <span class="off" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"/>
+            </svg>
+          </span>
+
+          <!-- class="on" marks the current page -->
+          <a class="on" href="transaction.html?page=1" aria-current="page">1</a>
+          <a href="transaction.html?page=2">2</a>
+          <a href="transaction.html?page=3">3</a>
+          <a href="transaction.html?page=4">4</a>
+          <a href="transaction.html?page=5">5</a>
+
+          <!-- Forward -->
+          <a href="transaction.html?page=2" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap block contact">
+        <div class="wide">
+          <h2>Contact us</h2>
+          <p>Call or write to us to book, change or cancel an appointment.</p>
+
+          <ul class="people">
+            <li>
+              <h3 class="todo">Dr. First Last</h3>
+              <p>Dentist</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:doctor@example.com">doctor@example.com</a>
+            </li>
+
+            <li>
+              <h3 class="todo">First Last</h3>
+              <p>Reception</p>
+              <a class="todo" href="tel:+000000000">+000 000 000</a>
+              <a class="todo" href="mailto:reception@example.com">reception@example.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Find us</h3>
+
+          <!-- Example location: a dentist in central Algiers. To change it, replace the numbers after q= with your own coordinates or address (use + for spaces). -->
+          <iframe
+            class="map"
+            title="Map showing a dentist in Algiers"
+            src="https://www.google.com/maps?q=36.768205,3.054018&amp;z=16&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div>
+          <h3>Opening hours</h3>
+
+          <dl>
+            <dt>Sunday-Wednesday</dt>
+            <dd>08:00 to 16:30</dd>
+
+            <dt>Thursday and Saturday</dt>
+            <dd>08:00 to 14:00</dd>
+
+            <dt>Friday</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+      </div>
+
+      <p class="wrap end">Dotted underlines mark details still to be filled in.</p>
+    </footer>
+
+    <a class="to-top" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20V4M5 11l7-7 7 7"/>
+      </svg>
+    </a>
+  </body>
+</html>
