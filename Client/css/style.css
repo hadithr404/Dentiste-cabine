@@ -683,6 +683,67 @@ tbody tr:hover {
     background: #f3fafd;
 }
 
+/* Search bar above the table, on the left */
+.search {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.search .btn {
+    min-height: 48px;
+}
+
+/* Page numbers under the table, with an arrow on each side */
+.pages {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.pages a,
+.pages span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pages a:hover {
+    background: #cbe7f3;
+}
+
+/* Current page */
+.pages .on,
+.pages .on:hover {
+    border-color: var(--button);
+    background: var(--button);
+    color: #fff;
+}
+
+/* Arrow that can't be used, on the first or last page */
+.pages .off {
+    opacity: 0.4;
+}
+
+.pages svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* ========== Contact section at the bottom ========== */
 footer {
     background: var(--dark-blue);
@@ -862,6 +923,21 @@ dl {
     .contact,
     .panel {
         grid-template-columns: 1fr;
+    }
+
+    /* Search bar: one field under the other */
+    .search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pages {
+        gap: 4px;
+    }
+
+    .pages a,
+    .pages span {
+        width: 42px;
     }
 
     .photos {

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transactions - Dentaire Algeriene</title>
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=9">
   </head>
 
   <body>
@@ -56,6 +56,21 @@
       <div class="wrap block">
         <h1>Transactions</h1>
 
+        <!-- Search: sends date and name in the address (GET) -->
+        <form class="search" action="transaction.html" method="get">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date">
+          </div>
+
+          <div class="field">
+            <label for="name">Patient's name</label>
+            <input id="name" name="name" type="text">
+          </div>
+
+          <button class="btn" type="submit">Search</button>
+        </form>
+
         <table>
           <thead>
             <tr>
@@ -69,7 +84,7 @@
           </thead>
 
           <tbody>
-            <!-- PHP: start of the loop, one row for each transaction of the client -->
+            <!-- PHP: start of the loop, one row for each transaction (10 rows on a page) -->
             <tr>
               <td data-label="Name">Amine B.</td>
               <td data-label="Age">34</td>
@@ -107,8 +122,87 @@
               <td data-label="Hour">14:30</td>
               <td data-label="Type of service">Filling</td>
             </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">07/09/2026</td>
+              <td data-label="Hour">09:30</td>
+              <td data-label="Type of service">Braces</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">15/06/2026</td>
+              <td data-label="Hour">10:00</td>
+              <td data-label="Type of service">Cleaning</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. Second Last</td>
+              <td data-label="Date">11/05/2026</td>
+              <td data-label="Hour">13:00</td>
+              <td data-label="Type of service">Braces</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. Third Last</td>
+              <td data-label="Date">20/04/2026</td>
+              <td data-label="Hour">08:30</td>
+              <td data-label="Type of service">Implant</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Amine B.</td>
+              <td data-label="Age">34</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">02/03/2026</td>
+              <td data-label="Hour">15:00</td>
+              <td data-label="Type of service">Check-up</td>
+            </tr>
+
+            <tr>
+              <td data-label="Name">Sara B.</td>
+              <td data-label="Age">8</td>
+              <td data-label="Doctor">Dr. First Last</td>
+              <td data-label="Date">09/02/2026</td>
+              <td data-label="Hour">11:30</td>
+              <td data-label="Type of service">Check-up</td>
+            </tr>
           </tbody>
         </table>
+
+        <!-- Pages: the number is sent as page in the address -->
+        <!-- After a search, add date and name to these links too -->
+        <nav class="pages" aria-label="Pages">
+          <!-- Back: no link on the first page. On the others: <a href="transaction.html?page=..."> -->
+          <span class="off" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"/>
+            </svg>
+          </span>
+
+          <!-- class="on" marks the current page -->
+          <a class="on" href="transaction.html?page=1" aria-current="page">1</a>
+          <a href="transaction.html?page=2">2</a>
+          <a href="transaction.html?page=3">3</a>
+          <a href="transaction.html?page=4">4</a>
+          <a href="transaction.html?page=5">5</a>
+
+          <!-- Forward -->
+          <a href="transaction.html?page=2" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </nav>
       </div>
     </main>
 
