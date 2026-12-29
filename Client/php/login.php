@@ -48,8 +48,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 exit();
 
             } else {
+                 echo "<script>
+                 alert('Incorrect email or password!');
+
+                   setTimeout(function() {
+                 window.location.href = '../login.html';
+                  }, 100);
+                 </script>";
 
                 $error = "Email or password incorrect.";
+               
+    
+                
+                exit();
 
             }
 

@@ -74,6 +74,8 @@ try {
     unset($_SESSION["pending_client"]);
 
     echo "Inscription réussie ! Votre email est vérifié.";
+    header("Location: ../accueil.php");
+                exit();
 
 } catch (PDOException $e) {
     echo "Erreur lors de la création du compte.";
