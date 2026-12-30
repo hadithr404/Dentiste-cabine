@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Change the transaction - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="top follow">
+    <div class="wrap bar">
+
+        <a class="logo" href="doctorniv/level3.html">Dentaire Algeriene</a>
+
+        <!-- Profile: click to open the menu -->
+        <details class="profile">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+                Profile
+            </summary>
+
+            <div class="profile-menu">
+                <!-- Sample: name and email of the doctor -->
+                <strong>Dr. First Last</strong>
+                <span>doctor@example.com</span>
+
+                <a class="logout" href="php/logout.php">Log out</a>
+            </div>
+        </details>
+
+    </div>
+</header>
+
+<main class="account-page">
+
+    <!-- The form sends: id, appointment_date, appointment_time, doctor, status, note -->
+    <form class="panel" action="php/transaction.php" method="post">
+
+        <h1>Change the transaction</h1>
+
+        <!-- Sample: id of the transaction that was pressed -->
+        <input type="hidden" name="id" value="1">
+
+        <!-- Sample: details that can't be changed -->
+        <dl class="details full">
+            <dt>Transaction</dt>
+            <dd>1</dd>
+
+            <dt>Patient</dt>
+            <dd>Amine B.</dd>
+
+            <dt>Age</dt>
+            <dd>34</dd>
+
+            <dt>Phone</dt>
+            <dd>0000 00 00 00</dd>
+
+            <dt>Email</dt>
+            <dd>patient@example.com</dd>
+        </dl>
+
+        <div class="field">
+            <label for="appointment_date">Date</label>
+            <input
+                id="appointment_date"
+                name="appointment_date"
+                type="date"
+                value="2027-01-04"
+                required
+            >
+        </div>
+
+        <!-- Opening hours: 08:00 to 16:30, every 30 minutes (step is in seconds) -->
+        <div class="field">
+            <label for="appointment_time">Time</label>
+            <input
+                id="appointment_time"
+                name="appointment_time"
+                type="time"
+                value="09:00"
+                min="08:00"
+                max="16:30"
+                step="1800"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" name="doctor" required>
+                <!-- Sample doctors -->
+                <option value="1" selected>Dr. First Last</option>
+                <option value="2">Dr. Second Last</option>
+                <option value="3">Dr. Third Last</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                <option value="pending" selected>Pending</option>
+                <option value="done">Done</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="note">Note</label>
+            <textarea id="note" name="note">Sensitive tooth on the lower left side. Check it first.</textarea>
+        </div>
+
+        <button class="btn full" type="submit">Save</button>
+
+        <!-- Change this link to the home page of the doctor's level -->
+        <a class="full back" href="doctorniv/level3.html">Back to the list</a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

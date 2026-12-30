@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All transactions - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="../css/style.css?v=9">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="top follow">
+    <div class="wrap bar">
+
+        <a class="logo" href="level2.html">Dentaire Algeriene</a>
+
+        <!-- Profile: click to open the menu -->
+        <details class="profile">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+                Profile
+            </summary>
+
+            <div class="profile-menu">
+                <!-- Sample: name and email of the doctor -->
+                <strong>Dr. First Last</strong>
+                <span>doctor@example.com</span>
+
+                <a class="logout" href="../php/logout.php">Log out</a>
+            </div>
+        </details>
+
+    </div>
+</header>
+
+<!-- Home page of a level 2 doctor -->
+<main class="tint doctor-home">
+<div class="wrap block">
+
+    <div class="table-top">
+        <div>
+            <h1>All transactions</h1>
+            <p>Press a transaction to open it. You can change only your own.</p>
+        </div>
+    </div>
+
+    <!-- List of transactions -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Last name</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <!-- The link in the ID covers the whole row: put the id of the transaction in it -->
+        <!-- Sample rows: replace them with your database -->
+        <tbody>
+            <!-- This doctor's own: opens transaction.html, to change it -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction.html?id=1">1</a></td>
+                <td data-label="Name">Amine</td>
+                <td data-label="Last name">B.</td>
+                <td data-label="Doctor">Dr. First Last</td>
+                <td data-label="Date">04/01/2027</td>
+                <td data-label="Time">09:00</td>
+                <td data-label="Status"><span class="status pending">Pending</span></td>
+            </tr>
+
+            <!-- Another doctor's: opens transaction-view.html, view only -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction-view.html?id=2">2</a></td>
+                <td data-label="Name">Sara</td>
+                <td data-label="Last name">K.</td>
+                <td data-label="Doctor">Dr. Second Last</td>
+                <td data-label="Date">04/01/2027</td>
+                <td data-label="Time">10:30</td>
+                <td data-label="Status"><span class="status pending">Pending</span></td>
+            </tr>
+
+            <!-- This doctor's own: opens transaction.html, to change it -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction.html?id=3">3</a></td>
+                <td data-label="Name">Yacine</td>
+                <td data-label="Last name">M.</td>
+                <td data-label="Doctor">Dr. First Last</td>
+                <td data-label="Date">03/01/2027</td>
+                <td data-label="Time">11:00</td>
+                <td data-label="Status"><span class="status pending">Pending</span></td>
+            </tr>
+
+            <!-- Another doctor's: opens transaction-view.html, view only -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction-view.html?id=4">4</a></td>
+                <td data-label="Name">Lina</td>
+                <td data-label="Last name">H.</td>
+                <td data-label="Doctor">Dr. Third Last</td>
+                <td data-label="Date">02/01/2027</td>
+                <td data-label="Time">13:30</td>
+                <td data-label="Status"><span class="status pending">Pending</span></td>
+            </tr>
+
+            <!-- This doctor's own: opens transaction.html, to change it -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction.html?id=5">5</a></td>
+                <td data-label="Name">Omar</td>
+                <td data-label="Last name">T.</td>
+                <td data-label="Doctor">Dr. First Last</td>
+                <td data-label="Date">27/12/2026</td>
+                <td data-label="Time">15:30</td>
+                <td data-label="Status"><span class="status done">Done</span></td>
+            </tr>
+
+            <!-- Another doctor's: opens transaction-view.html, view only -->
+            <tr class="press">
+                <td data-label="ID"><a href="../transaction-view.html?id=6">6</a></td>
+                <td data-label="Name">Nadia</td>
+                <td data-label="Last name">R.</td>
+                <td data-label="Doctor">Dr. Second Last</td>
+                <td data-label="Date">26/12/2026</td>
+                <td data-label="Time">08:30</td>
+                <td data-label="Status"><span class="status done">Done</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</main>
+
+</body>
+</html>

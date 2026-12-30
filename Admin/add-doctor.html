@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add a doctor - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="top follow">
+    <div class="wrap bar">
+
+        <a class="logo" href="doctorniv/level3.html">Dentaire Algeriene</a>
+
+        <!-- Profile: click to open the menu -->
+        <details class="profile">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+                Profile
+            </summary>
+
+            <div class="profile-menu">
+                <!-- Sample: name and email of the doctor -->
+                <strong>Dr. First Last</strong>
+                <span>doctor@example.com</span>
+
+                <a class="logout" href="php/logout.php">Log out</a>
+            </div>
+        </details>
+
+    </div>
+</header>
+
+<!-- Only a level 3 doctor can open this page -->
+<main class="account-page">
+
+    <!-- The form sends: name, last_name, email, phone, birth_date, level, password -->
+    <form class="panel" action="php/add-doctor.php" method="post">
+
+        <h1>Add a doctor</h1>
+
+        <div class="field">
+            <label for="name">Name</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="last_name">Last name</label>
+            <input
+                id="last_name"
+                name="last_name"
+                type="text"
+                required
+            >
+        </div>
+
+        <div class="field full">
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="phone">Phone number</label>
+            <input
+                id="phone"
+                name="phone"
+                type="tel"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="birth_date">Date of birth</label>
+            <input
+                id="birth_date"
+                name="birth_date"
+                type="date"
+                required
+            >
+        </div>
+
+        <div class="field full">
+            <label for="level">Level</label>
+            <select id="level" name="level" required>
+                <option value="">Choose a level</option>
+                <option value="1">Level 1: sees and changes only their patients</option>
+                <option value="2">Level 2: sees all, changes only their own</option>
+                <option value="3">Level 3: sees and changes all, adds doctors</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="password">Password</label>
+
+            <div class="secret">
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <!-- Eye button: works with js/password-eye.js -->
+                <button
+                    class="show"
+                    type="button"
+                    data-target="password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >
+                    <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 9c2.5 3.7 6 5.5 10 5.5S19.5 12.7 22 9M12 14.5V18M6.3 13.2l-1.8 3M17.7 13.2l1.8 3"/>
+                    </svg>
+
+                    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12c2.5-4.3 6-6.5 10-6.5s7.5 2.2 10 6.5c-2.5 4.3-6 6.5-10 6.5S4.5 16.3 2 12z"/>
+                        <circle cx="12" cy="12" r="3.2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <small>At least 8 characters</small>
+        </div>
+
+        <button class="btn full" type="submit">Add the doctor</button>
+
+        <a class="full back" href="doctorniv/level3.html">Back to the list</a>
+
+    </form>
+
+</main>
+
+<!-- Your script, already in Admin/js -->
+<script src="js/password-eye.js"></script>
+
+
+</body>
+</html>

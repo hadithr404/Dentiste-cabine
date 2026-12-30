@@ -1,0 +1,1114 @@
+/* ========== Colors: change them here ========== */
+:root {
+    color-scheme: light;
+    --blue: #0b4f8a;
+    --dark-blue: #083a68;
+    --light-blue: #1b8fc4;
+    --pale-blue: #e3f3f9;
+    --yellow: #ffc53d;
+    --green: #4ade80;
+    --dark-green: #15803d;
+    --text: #14242f;
+    --grey-text: #4b606d;
+    --button: #0d6fa3;
+    --border: #7f97a4;
+}
+
+/* ========== Font ========== */
+@font-face {
+    font-family: Figtree;
+    src: url(../fonts/figtree.woff2) format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+}
+
+/* ========== Basic styles for all pages ========== */
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--text);
+    font: 17px/1.55 Figtree, "Segoe UI", Arial, sans-serif;
+    overflow-x: clip;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.05;
+    font-weight: 800;
+    max-width: 13em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+h3 {
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+/* Yellow outline on the selected link or field */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+/* Keeps the content centered */
+.wrap {
+    width: min(1160px, 100% - 32px);
+    margin-inline: auto;
+}
+
+/* Space above and below a section */
+.block {
+    padding-block: clamp(44px, 6vw, 76px);
+}
+
+/* Dotted underline: detail still to fill in */
+.todo {
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--button);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--dark-blue);
+}
+
+/* White button */
+.btn.light {
+    background: #fff;
+    color: var(--blue);
+}
+
+.btn.light:hover {
+    background: var(--pale-blue);
+}
+
+/* Button with only a border */
+.btn.line {
+    background: none;
+    border: 1px solid #fff;
+}
+
+.btn.line:hover {
+    background: #ffffff1f;
+}
+
+/* ========== Header ========== */
+.top {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* Name on the left, Login and Register on the right */
+.bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 14px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.account {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+/* Home, Services, About Us, Contact */
+.tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-block: 4px 14px;
+}
+
+.tabs a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid transparent;
+    border-radius: 22px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.tabs a:hover {
+    background: #ffffff1f;
+}
+
+/* Tab of the current page */
+.tabs .on {
+    border-color: #fff;
+    background: #ffffff1f;
+}
+
+/* ========== Header that follows the scroll (Home page) ========== */
+.follow {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #04203a40;
+}
+
+/* Stops the header from covering the section we jump to */
+html:has(.follow) {
+    scroll-padding-top: 136px;
+}
+
+/* ========== Back to top button (Home page) ========== */
+.to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--button);
+    color: #fff;
+    box-shadow: 0 4px 14px #04203a59;
+}
+
+.to-top:hover {
+    background: var(--light-blue);
+}
+
+.to-top svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Shows the button only after scrolling down */
+@supports (animation-timeline: scroll()) {
+    .to-top {
+        animation: to-top linear both;
+        animation-timeline: scroll();
+        animation-range: 150px 300px;
+    }
+
+    @keyframes to-top {
+        from {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        to {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+/* ========== Big photo with the title (Home page) ========== */
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(400px, 46vw, 540px);
+    padding-block: 48px;
+    color: #fff;
+    background:
+        linear-gradient(90deg, #083a68f2 0 25%, #083a6800 75%),
+        url(../images/hero.jpg) center/cover;
+}
+
+.hero p {
+    margin-top: 14px;
+    font-size: 20px;
+    max-width: 24em;
+}
+
+/* ========== Introduction and photos (Home page) ========== */
+.tint {
+    background: var(--pale-blue);
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+}
+
+.intro p {
+    margin-top: 14px;
+    max-width: 36em;
+}
+
+.intro .btn {
+    margin-top: 24px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: 210px 210px;
+    gap: 12px;
+}
+
+.photos figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.photos .tall {
+    grid-row: span 2;
+}
+
+.photos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========== Register and Login pages ========== */
+.account-page {
+    padding: clamp(32px, 6vw, 72px) 16px;
+    background:
+        linear-gradient(#083a68b3, #083a68b3),
+        url(../images/hero.jpg) center/cover;
+}
+
+/* White box in the middle */
+.panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+    width: min(640px, 100%);
+    margin-inline: auto;
+    padding: clamp(22px, 5vw, 40px);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 40px #04203a59;
+}
+
+/* Smaller box for Login */
+.panel.narrow {
+    width: min(460px, 100%);
+}
+
+/* Takes the full width of the box */
+.panel h1,
+.panel > p,
+.full {
+    grid-column: 1/-1;
+}
+
+.panel h1 {
+    font-size: clamp(28px, 4vw, 36px);
+}
+
+.panel > p {
+    margin-top: -10px;
+    color: var(--grey-text);
+}
+
+.panel a {
+    color: var(--button);
+    font-weight: 700;
+}
+
+/* Labels and fields */
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.field small {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+    color: var(--grey-text);
+}
+
+/* Password field with the eye button */
+.secret {
+    position: relative;
+}
+
+.secret input {
+    padding-right: 54px;
+}
+
+.show {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: var(--button);
+    cursor: pointer;
+}
+
+.show:hover {
+    background: var(--pale-blue);
+}
+
+.show svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Password hidden: closed eye */
+.show .eye-open,
+.show[aria-pressed="true"] .eye-closed {
+    display: none;
+}
+
+/* Password visible: open eye */
+.show[aria-pressed="true"] .eye-open {
+    display: block;
+}
+
+/* Hides Edge's own eye */
+.secret input::-ms-reveal {
+    display: none;
+}
+
+.panel .btn {
+    min-height: 52px;
+    font-size: 18px;
+}
+
+/* Link under the button */
+.forgot {
+    justify-self: center;
+    padding-block: 8px;
+}
+
+/* ========== Messages and email code (signin.php) ========== */
+.panel > .msg {
+    grid-column: 1/-1;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* Red message */
+.panel > .bad {
+    background: #fdeaea;
+    color: #a11212;
+}
+
+/* Green message */
+.panel > .good {
+    background: #e4f6ea;
+    color: #14602f;
+}
+
+/* Form for the 6-digit code */
+.code-form {
+    display: grid;
+    gap: 8px;
+}
+
+.code-form label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.code-form input {
+    width: 100%;
+    min-height: 64px;
+    padding: 0 0 0 0.35em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font: 800 32px Figtree, "Segoe UI", Arial, sans-serif;
+    letter-spacing: 0.35em;
+    text-align: center;
+}
+
+.code-form .btn {
+    margin-top: 10px;
+}
+
+/* Fills the screen on pages without the contact section */
+.tall-page {
+    min-height: calc(100vh - 136px);
+}
+
+/* ========== Client's page, after login (accueil.html) ========== */
+/* Appointment button with a green border */
+.btn.green {
+    background: none;
+    border: 2px solid var(--green);
+}
+
+.btn.green:hover {
+    background: #ffffff1f;
+}
+
+/* Green button of the appointment form (appointment.html) */
+.btn.reserve {
+    background: var(--dark-green);
+}
+
+.btn.reserve:hover {
+    background: #166534;
+}
+
+/* Profile button */
+.profile {
+    position: relative;
+}
+
+.profile summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 16px 0 12px;
+    border: 1px solid #fff;
+    border-radius: 23px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.profile summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile summary:hover {
+    background: #ffffff1f;
+}
+
+.profile summary:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.profile svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Menu that opens under the profile button */
+.profile-menu {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    width: 260px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 12px 28px #04203a66;
+}
+
+/* Name and last name */
+.profile-menu strong {
+    overflow-wrap: anywhere;
+}
+
+/* Email, in grey */
+.profile-menu span {
+    font-size: 15px;
+    color: var(--grey-text);
+    overflow-wrap: anywhere;
+}
+
+/* Buttons of the menu: Transactions and Log out */
+.profile-menu a {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--pale-blue);
+    color: var(--blue);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.profile-menu a:hover {
+    background: #cbe7f3;
+}
+
+/* Log out is red */
+.profile-menu .logout {
+    background: #fdeaea;
+    color: #a11212;
+}
+
+.profile-menu .logout:hover {
+    background: #f9d2d2;
+}
+
+/* ========== Table of transactions (transaction.html) ========== */
+table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px #04203a26;
+}
+
+th,
+td {
+    padding: 16px 18px;
+    text-align: left;
+}
+
+/* Titles of the columns */
+th {
+    background: var(--blue);
+    color: #fff;
+}
+
+th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+/* Line between the rows */
+td {
+    border-top: 1px solid #cbdce4;
+}
+
+tbody tr:hover {
+    background: #f3fafd;
+}
+
+/* Line above the table: title on the left, search on the right */
+.table-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+/* Search bar */
+.search {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.search .btn {
+    min-height: 48px;
+    border-radius: 14px;
+}
+
+/* Page numbers under the table, with an arrow on each side */
+.pages {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.pages a,
+.pages span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pages a:hover {
+    background: #cbe7f3;
+}
+
+/* Current page */
+.pages .on,
+.pages .on:hover {
+    border-color: var(--button);
+    background: var(--button);
+    color: #fff;
+}
+
+/* Arrow that can't be used, on the first or last page */
+.pages .off {
+    opacity: 0.4;
+}
+
+.pages svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========== One transaction (transaction-details.html, transaction-pending.html) ========== */
+/* Row to press: the link covers the whole row */
+.press {
+    position: relative;
+    cursor: pointer;
+}
+
+.press:hover {
+    background: #f3fafd;
+}
+
+/* The link looks like normal text */
+.press a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.press a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.press a:focus-visible {
+    outline: none;
+}
+
+.press a:focus-visible::after {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+}
+
+/* Status of the transaction */
+.status {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.status.pending {
+    background: #fff0c7;
+    color: #6b4700;
+}
+
+.status.done {
+    background: #dcf5e4;
+    color: #14602f;
+}
+
+/* Details that can't be changed */
+.details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--pale-blue);
+}
+
+.details dt {
+    font-weight: 700;
+}
+
+.details dd {
+    margin: 0;
+}
+
+/* Note of the doctor, to read */
+.note {
+    padding: 16px;
+    border: 1px solid #cbdce4;
+    border-radius: 8px;
+}
+
+.note h2 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+/* Keeps the line breaks that the doctor typed */
+.note p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Cancel a pending transaction (transaction-pending.html) */
+.cancel summary {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    border: 2px solid #a11212;
+    border-radius: 6px;
+    color: #a11212;
+    font-size: 18px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.cancel summary::-webkit-details-marker {
+    display: none;
+}
+
+.cancel summary:hover {
+    background: #fdeaea;
+}
+
+.cancel summary:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+/* Question that opens under the button */
+.cancel form {
+    display: grid;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #fdeaea;
+    text-align: center;
+}
+
+.cancel .btn {
+    background: #a11212;
+}
+
+.cancel .btn:hover {
+    background: #7d0d0d;
+}
+
+/* Link back to the list */
+.back {
+    justify-self: center;
+    padding-block: 8px;
+}
+
+/* ========== Contact section at the bottom ========== */
+footer {
+    background: var(--dark-blue);
+    color: #fff;
+}
+
+footer a {
+    color: #fff;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: 1.7fr 1.2fr auto;
+    gap: 40px;
+}
+
+.wide > p {
+    margin-top: 8px;
+}
+
+/* Names, phones and emails */
+.people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 26px;
+}
+
+.people a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+
+/* Google map */
+.map {
+    display: block;
+    width: 100%;
+    height: 240px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--pale-blue);
+}
+
+dd {
+    white-space: nowrap;
+}
+
+/* Opening hours */
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin-top: 10px;
+}
+
+/* Last line of the page */
+.end {
+    padding-block: 18px;
+    border-top: 1px solid #ffffff40;
+    font-size: 14px;
+}
+
+/* ========== Smaller screens ========== */
+/* Small laptops and tablets */
+@media (max-width: 1020px) {
+    .contact {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wide {
+        grid-column: 1/-1;
+    }
+}
+
+/* Tablets */
+@media (max-width: 860px) {
+    /* Title above the search */
+    .table-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small tablets */
+@media (max-width: 640px) {
+    /* Each row of the table becomes a card */
+    table {
+        background: none;
+        box-shadow: none;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        margin-bottom: 14px;
+        padding: 8px 16px;
+        border: 1px solid #cbdce4;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0;
+        border: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Title of the column, before each value */
+    td::before {
+        content: attr(data-label);
+        font-weight: 700;
+    }
+
+    /* Client's page: site name above the two buttons */
+    .client-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* The menu lines up with the left side of the screen */
+    .client-bar .account {
+        position: relative;
+    }
+
+    .client-bar .profile {
+        position: static;
+    }
+
+    .client-bar .profile-menu {
+        right: auto;
+        left: 0;
+    }
+
+    /* The header is taller here, so we stop a little lower */
+    html:has(.client-bar) {
+        scroll-padding-top: 190px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .bar {
+        gap: 10px;
+    }
+
+    .bar .btn {
+        padding-inline: 12px;
+        font-size: 15px;
+    }
+
+    .tabs a {
+        padding-inline: 12px;
+    }
+
+    .hero {
+        background-image: linear-gradient(#083a68e6 40%, #083a6859),
+            url(../images/hero.jpg);
+    }
+
+    .people,
+    .contact,
+    .panel {
+        grid-template-columns: 1fr;
+    }
+
+    /* Search bar: one field under the other */
+    .search {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .pages {
+        gap: 4px;
+    }
+
+    .pages a,
+    .pages span {
+        width: 42px;
+    }
+
+    .photos {
+        grid-template-rows: 170px 150px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photos .tall {
+        grid-row: auto;
+        grid-column: 1/-1;
+    }
+}
+
+/* For people who turned animations off */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

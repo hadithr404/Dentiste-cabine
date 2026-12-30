@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor - Dentaire Algeriene</title>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="top">
+    <div class="wrap bar">
+        <a class="logo" href="index.html">Dentaire Algeriene</a>
+    </div>
+</header>
+
+<main class="doctor-page">
+<div class="wrap doctor">
+
+    <!-- Login: sends email and password to php/login.php -->
+    <form class="panel narrow" action="php/login.php" method="POST">
+
+        <h1>Welcome, doctor</h1>
+        <p>Login to open your space.</p>
+
+        <div class="field full">
+            <label for="email">Email</label>
+
+            <input
+                id="email"
+                type="email"
+                name="email"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="field full">
+            <label for="password">Password</label>
+
+            <div class="secret">
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <!-- Eye button: works with js/password-eye.js -->
+                <button
+                    class="show"
+                    type="button"
+                    data-target="password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >
+                    <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 9c2.5 3.7 6 5.5 10 5.5S19.5 12.7 22 9M12 14.5V18M6.3 13.2l-1.8 3M17.7 13.2l1.8 3"/>
+                    </svg>
+
+                    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12c2.5-4.3 6-6.5 10-6.5s7.5 2.2 10 6.5c-2.5 4.3-6 6.5-10 6.5S4.5 16.3 2 12z"/>
+                        <circle cx="12" cy="12" r="3.2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <button class="btn full" type="submit">Login</button>
+
+    </form>
+
+    <!-- Photos -->
+    <div class="photos">
+
+        <figure class="tall">
+            <img src="images/hero.jpg" alt="A dentist adjusting the lamp above a patient">
+        </figure>
+
+        <figure>
+            <img src="images/room.jpg" alt="A treatment room with a dental chair">
+        </figure>
+
+        <figure>
+            <img src="images/implant.jpg" alt="A model of a dental implant beside natural teeth">
+        </figure>
+
+    </div>
+
+</div>
+</main>
+
+<script src="js/password-eye.js"></script>
+
+</body>
+</html>
